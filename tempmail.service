@@ -1,0 +1,38 @@
+[Unit]
+Description=TempMail Service with Haraka SMTP Server
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=tempmail
+Group=tempmail
+WorkingDirectory=/opt/tempmail
+ExecStart=/usr/bin/node backend/server.js
+ExecStartPost=/bin/sleep 2
+ExecStartPost=/usr/local/bin/haraka -c /opt/tempmail/backend/haraka-config
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=tempmail
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=SMTP_PORT=25
+Environment=ENABLE_HARAKA=true
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/tempmail/database
+ReadWritePaths=/tmp
+ReadWritePaths=/var/log
+
+# Network settings
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,33 @@
+{
+  "name": "temp-mail-project",
+  "version": "1.0.0",
+  "description": "Full-stack temporary email service with captcha verification",
+  "main": "backend/server.js",
+  "scripts": {
+    "install-backend": "cd backend && npm install",
+    "install-frontend": "echo 'Frontend uses vanilla JS - no dependencies to install'",
+    "setup": "npm run install-backend",
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "serve-frontend": "cd frontend && python -m http.server 8080",
+    "dev-full": "concurrently \"npm run dev\" \"npm run serve-frontend\"",
+    "clean": "rm -rf backend/node_modules database/tempmail.db"
+  },
+  "keywords": [
+    "temporary-email",
+    "disposable-email",
+    "captcha",
+    "nodejs",
+    "express",
+    "sqlite",
+    "fullstack"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

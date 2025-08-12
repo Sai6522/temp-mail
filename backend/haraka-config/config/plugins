@@ -1,0 +1,3 @@
+# Minimal plugins for TempMail testing
+rcpt_to.in_host_list
+queue/tempmail_queue
